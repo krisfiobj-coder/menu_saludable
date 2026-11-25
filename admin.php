@@ -13,7 +13,7 @@ if (isset($_GET['eliminar'])) {
     $stmt = $conn->prepare("DELETE FROM menu WHERE id = ?");
     $stmt->bind_param("i", $id);
     $stmt->execute();
-    header("Location: admin.php");
+    header("Location: admin.php?msg=eliminado");
     exit;
 }
 
@@ -22,12 +22,25 @@ include 'includes/header.php';
 ?>
 
 <div class="main-card my-4">
-    <div class="d-flex justify-content-between align-items-center mb-4">
+    <?php if (isset($_GET['msg']) && $_GET['msg'] === 'eliminado'): ?>
+        <div class="alert alert-success py-2 small rounded-4 mb-3">
+            <i class="bi bi-check-circle me-1"></i> Platillo eliminado correctamente del menú semanal.
+        </div>
+    <?php elseif (isset($_GET['msg']) && $_GET['msg'] === 'actualizado'): ?>
+        <div class="alert alert-success py-2 small rounded-4 mb-3">
+            <i class="bi bi-check-circle me-1"></i> Cambios guardados correctamente.
+        </div>
+    <?php endif; ?>
+
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
         <div>
             <h4 class="fw-bold text-success mb-1"><i class="bi bi-speedometer2 me-2"></i>Panel de Administración</h4>
             <span class="text-muted small">Administra los platillos activos en tu menú semanal</span>
         </div>
-        <a href="index.php" class="btn btn-outline-success rounded-pill px-3 btn-sm"><i class="bi bi-arrow-left me-1"></i> Vista Pública</a>
+        <div class="d-flex gap-2">
+            <a href="catalogo_admin.php" class="btn btn-success rounded-pill px-3 btn-sm"><i class="bi bi-plus-circle me-1"></i> Gestionar Catálogo</a>
+            <a href="index.php" class="btn btn-outline-success rounded-pill px-3 btn-sm"><i class="bi bi-arrow-left me-1"></i> Vista Pública</a>
+        </div>
     </div>
 
     <div class="bg-white p-3 rounded-4 shadow-sm border">
